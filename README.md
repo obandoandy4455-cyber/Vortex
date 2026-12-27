@@ -1,1 +1,19 @@
-# Vortex
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - run: unzip -o vortex.zip -d p && gradle -p p assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VORTEX-APK
+          path: p/app/build/outputs/apk/debug/*.apk
